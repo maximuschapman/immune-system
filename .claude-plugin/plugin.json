@@ -1,0 +1,17 @@
+{
+  "name": "immune-system",
+  "version": "0.1.0",
+  "description": "Turns every bug you fix into an antibody that stops it coming back, in your repo and in everyone else's.",
+  "license": "MIT",
+  "keywords": [
+    "bugs",
+    "hooks",
+    "quality",
+    "community"
+  ],
+  "author": {
+    "name": "maximuschapman"
+  },
+  "homepage": "https://github.com/maximuschapman/immune-system",
+  "repository": "https://github.com/maximuschapman/immune-system"
+}

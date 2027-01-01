@@ -1,0 +1,19 @@
+{
+  "id": "python-mutable-default",
+  "title": "List or dict as a default argument",
+  "severity": "block",
+  "files": [
+    ".py"
+  ],
+  "pattern": "def\\s+\\w+\\([^)\\n]{0,200}=\\s*(?:\\[\\s*\\]|\\{\\s*\\})",
+  "why": "The default is created once and shared, so data leaks from one call into the next.",
+  "fix": "Default to None and create the list inside the function.",
+  "examples": {
+    "bad": [
+      "def add(item, basket=[]):"
+    ],
+    "good": [
+      "def add(item, basket=None):"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "zero-treated-as-missing",
+  "title": "Zero treated as if it were missing",
+  "severity": "warn",
+  "files": [
+    ".js",
+    ".mjs",
+    ".ts",
+    ".jsx",
+    ".tsx"
+  ],
+  "pattern": "\\b\\w*(?:count|quantity|qty|price|amount|balance|score|discount)\\w*\\s*\\|\\|\\s*\\d",
+  "flags": "i",
+  "why": "0 is a real value but || replaces it, so a 0 discount becomes the default.",
+  "fix": "Use ?? which only replaces null and undefined.",
+  "examples": {
+    "bad": [
+      "const d = discount || 10;"
+    ],
+    "good": [
+      "const d = discount ?? 10;"
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "python-bare-except",
+  "title": "Bare except catches everything",
+  "severity": "warn",
+  "files": [
+    ".py"
+  ],
+  "pattern": "^[ \\t]*except\\s*:",
+  "flags": "m",
+  "why": "It also swallows Ctrl+C and typos, so real bugs look like normal failures.",
+  "fix": "Catch the specific error you expect.",
+  "examples": {
+    "bad": [
+      "try:\n    go()\nexcept:\n    pass"
+    ],
+    "good": [
+      "try:\n    go()\nexcept ValueError:\n    pass"
+    ]
+  }
+}

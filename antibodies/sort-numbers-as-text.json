@@ -1,0 +1,24 @@
+{
+  "id": "sort-numbers-as-text",
+  "title": "sort() with no compare function on numbers",
+  "severity": "warn",
+  "files": [
+    ".js",
+    ".mjs",
+    ".ts",
+    ".jsx",
+    ".tsx"
+  ],
+  "pattern": "\\b(?:prices|scores|amounts|totals|numbers|nums|ages|counts|quantities|timestamps|ids)\\.sort\\(\\s*\\)",
+  "why": "Plain sort() compares as text, so 100 comes before 20.",
+  "fix": "Pass a compare function: sort((a, b) => a - b).",
+  "examples": {
+    "bad": [
+      "prices.sort()"
+    ],
+    "good": [
+      "prices.sort((a, b) => a - b)",
+      "names.sort()"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "money-as-float",
+  "title": "Money parsed as a floating point number",
+  "severity": "warn",
+  "files": [
+    ".js",
+    ".mjs",
+    ".ts",
+    ".jsx",
+    ".tsx"
+  ],
+  "pattern": "parseFloat\\(\\s*[\\w.]*(?:price|amount|total|balance|cost)\\w*\\s*\\)",
+  "flags": "i",
+  "why": "0.1 + 0.2 is not 0.3 in floating point, so totals drift by a penny.",
+  "fix": "Keep money in whole pennies or cents, or use a decimal library.",
+  "examples": {
+    "bad": [
+      "const t = parseFloat(item.price) * qty;"
+    ],
+    "good": [
+      "const t = item.priceCents * qty;"
+    ]
+  }
+}

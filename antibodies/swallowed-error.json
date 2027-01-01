@@ -1,0 +1,24 @@
+{
+  "id": "swallowed-error",
+  "title": "Error caught and thrown away",
+  "severity": "warn",
+  "files": [
+    ".js",
+    ".mjs",
+    ".ts",
+    ".jsx",
+    ".tsx"
+  ],
+  "pattern": "catch\\s*(?:\\(\\s*\\w+\\s*\\))?\\s*\\{\\s*\\}",
+  "why": "The failure disappears, and the next person sees wrong results with no clue why.",
+  "fix": "Log it, show it or rethrow it. If ignoring is right, say why in a comment.",
+  "examples": {
+    "bad": [
+      "try { pay(); } catch (e) {}"
+    ],
+    "good": [
+      "try { pay(); } catch (e) { log(e); }",
+      "try { a(); } catch { /* optional file */ }"
+    ]
+  }
+}

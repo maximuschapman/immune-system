@@ -1,0 +1,24 @@
+{
+  "id": "sql-built-from-strings",
+  "title": "SQL built by gluing in values",
+  "severity": "block",
+  "files": [
+    ".js",
+    ".mjs",
+    ".ts",
+    ".jsx",
+    ".tsx"
+  ],
+  "pattern": "`\\s*(?:SELECT\\s[^`]{0,300}\\sFROM|INSERT\\s+INTO|UPDATE\\s+\\w+\\s+SET|DELETE\\s+FROM)\\b[^`]{0,300}(?:=|VALUES\\s*\\(|LIKE)\\s*['\"]?\\$\\{",
+  "flags": "i",
+  "why": "Anyone who controls the value can rewrite the query and read or delete data.",
+  "fix": "Use placeholders and pass the values separately.",
+  "examples": {
+    "bad": [
+      "db.query(`SELECT * FROM users WHERE email = '${email}'`)"
+    ],
+    "good": [
+      "db.query('SELECT * FROM users WHERE email = $1', [email])"
+    ]
+  }
+}

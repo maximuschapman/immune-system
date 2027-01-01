@@ -1,0 +1,24 @@
+{
+  "id": "async-foreach-not-awaited",
+  "title": "forEach does not wait for async work",
+  "severity": "block",
+  "files": [
+    ".js",
+    ".mjs",
+    ".ts",
+    ".jsx",
+    ".tsx"
+  ],
+  "pattern": "\\.forEach\\(\\s*async\\b",
+  "why": "forEach ignores the promises it gets back, so the code after it runs before the work is done and errors vanish.",
+  "fix": "Use for...of with await, or await Promise.all(items.map(async ...)).",
+  "examples": {
+    "bad": [
+      "orders.forEach(async (o) => { await save(o); });"
+    ],
+    "good": [
+      "for (const o of orders) { await save(o); }",
+      "await Promise.all(orders.map(async (o) => save(o)));"
+    ]
+  }
+}

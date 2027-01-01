@@ -1,0 +1,14 @@
+{
+  "name": "immune-system",
+  "owner": {
+    "name": "maximuschapman"
+  },
+  "description": "Turns every bug you fix into an antibody that stops it coming back, in your repo and in everyone else's.",
+  "plugins": [
+    {
+      "name": "immune-system",
+      "source": "./",
+      "description": "Turns every bug you fix into an antibody that stops it coming back, in your repo and in everyone else's."
+    }
+  ]
+}
