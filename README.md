@@ -13,6 +13,8 @@ In Claude Code:
 
 You need Node 20 or newer.
 
+## What it does
+
 - `/immune-system:vaccinate` turns the bug you just fixed into an antibody and looks for other places it is hiding.
 - `/immune-system:scan` checks the whole project.
 - `/immune-system:share` checks your antibodies for private details and prepares them for other people.
